@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>massage</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        color: #222;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 600px;
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        margin-top: 0.67em;
+        margin-bottom: 10px;
+        font-size: 32px;
+      }
+
+      .subtitle {
+        color: #666;
+        margin-top: 1em;
+        margin-bottom: 30px;
+      }
+
+      input {
+        width: 80%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 16px;
+        outline: none;
+      }
+
+      button {
+        margin-top: 15px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        background: #222;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #444;
+      }
+
+      #message {
+        display: none;
+      }
+
+      #typingText {
+        min-height: 180px;
+        margin-top: 25px;
+        line-height: 1.8;
+        font-size: 17px;
+        text-align: left;
+        white-space: pre-line;
+      }
+
+      #typingText.final-message {
+        text-align: center;
+      }
+
+      .cursor {
+        display: inline-block;
+        width: 2px;
+        height: 18px;
+        background: #222;
+        margin-left: 3px;
+        animation: blink 0.7s infinite;
+      }
+
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      #nextButton {
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div id="opening">
+        <h1>MASSAGE</h1>
+
+        <p class="subtitle">from:pais</p>
+        pais mau bilang sesuatu
+
+        <input
+          type="text"
+          id="name"
+          placeholder="hai, kamu namanya siapa?..."
+        />
+
+        <br />
+
+        <button type="button" onclick="startMessage()">
+          open Message?
+        </button>
+      </div>
+
+      <div id="message">
+        <h1>Happy Birthday, <span id="personName"></span>.</h1>
+
+        <div id="typingText"></div>
+
+        <button id="nextButton" type="button" onclick="nextMessage()">
+          Next
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const speed = 35;
+      let currentMessage = 0;
+      let typing;
+
+      const messages = [
+        "selamat ulang tahun. semoga di umur yang baru ini, kamu selalu diberikan kesehatan, kebahagiaan, dan banyak hal baik dalam kehidupanmu.",
+        "i hope in this new chapter brings you closer to the things you've been working for. semoga semua usaha dan proses yang sedang kamu jalani bisa memberikan hasil yang baik.",
+        "ga semua hal harus berjalan sesuai rencana, but I hope you always have enough courage to keep going when things don't go the way you expected.",
+        "semoga kamu bisa menemukan lebih banyak alasan untuk tersenyum, bertemu dengan orang-orang yang baik, dan mendapatkan pengalaman yang membuatmu semakin berkembang.",
+        "and remember, don't rush take your time, enjoy the little things, and don't forget to appreciate how far you've come. kamu sudah melewati banyak hal sampai berada di titik ini.",
+        "semoga tahun ini menjadi awal dari banyak hal baik. more opportunities, better experiences, and hopefully many memorable moments.",
+        "once again, happy birthday. semoga hari ini jadi salah satu hari yang menyenangkan untuk kamu ingat.",
+        "thank you for reading\nthis message.\n\nsemoga hari ini menjadi\nawal dari banyak hal baik\nyang akan datang.\n\nHave a great birthday.",
+      ];
+
+      function startMessage() {
+        const nameInput = document.getElementById("name");
+        const name = nameInput.value;
+
+        if (name.trim() === "") {
+          alert("Silakan masukkan nama terlebih dahulu.");
+          return;
+        }
+
+        document.getElementById("personName").textContent = name;
+        document.getElementById("opening").style.display = "none";
+        document.getElementById("message").style.display = "block";
+
+        currentMessage = 0;
+        typeText();
+      }
+
+      function typeText() {
+        const text = messages[currentMessage];
+        const typingText = document.getElementById("typingText");
+        const nextButton = document.getElementById("nextButton");
+        const isFinalMessage =
+          currentMessage === messages.length - 1;
+
+        window.clearInterval(typing);
+
+        typingText.textContent = "";
+        typingText.className = isFinalMessage
+          ? "final-message"
+          : "";
+
+        nextButton.style.display = "none";
+
+        let characterIndex = 0;
+
+        const cursor = document.createElement("span");
+        cursor.className = "cursor";
+        typingText.appendChild(cursor);
+
+        typing = window.setInterval(function () {
+          if (characterIndex < text.length) {
+            cursor.before(text.charAt(characterIndex));
+            characterIndex += 1;
+          } else {
+            window.clearInterval(typing);
+            cursor.remove();
+
+            if (!isFinalMessage) {
+              nextButton.style.display = "inline-block";
+            }
+          }
+        }, speed);
+      }
+
+      function nextMessage() {
+        currentMessage += 1;
+
+        if (currentMessage < messages.length) {
+          typeText();
+        }
+      }
+    </script>
+  </body>
+</html>
